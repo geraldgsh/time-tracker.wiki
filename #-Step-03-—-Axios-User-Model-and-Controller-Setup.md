@@ -211,3 +211,20 @@ Using console, check for first user entry
  => #<User id: 1, name: "Nathan Cole", role: "Mercenary", created_at: "2020-09-08 13:34:31", updated_at: "2020-09-08 13:34:31">
 2.6.5 :005 >
 ```
+
+### Test user API
+
+Using [Postman](https://www.postman.com/) software, perform GET request for first entry in user table
+
+```
+{
+    "code": 200,
+    "data": {
+        "id": 1,
+        "name": "Nathan Cole",
+        "role": "Mercenary",
+        "created_at": "2020-09-08T13:34:31.211Z",
+        "updated_at": "2020-09-08T13:34:31.211Z"
+    }
+}
+``` 
