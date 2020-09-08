@@ -54,23 +54,23 @@ Created database 'time_tracker_development'
 Created database 'time_tracker_test'
 ```
 
-### Generate users controller
+### Generate clocks controller
 
 ```
-$ rails generate controller api/v1/users index create show -j=false -y=false --skip-template-engine --no-helper
-      create  app/controllers/api/v1/users_controller.rb
+$ rails generate controller api/v1/clocks index create show -j=false -y=false --skip-template-engine --no-helper
+      create  app/controllers/api/v1/clocks_controller.rb
        route  namespace :api do
   namespace :v1 do
-    get 'users/index'
-    get 'users/create'
-    get 'users/show'
+    get 'clocks/index'
+    get 'clocks/create'
+    get 'clocks/show'
   end
 end
       invoke  assets
       invoke    scss
 ```
 
-In this command, you created a `Users` controller in an api/v1 directory with an index, create, and show action. The index action will handle fetching all your users, the create action will be responsible for creating new users and the show action will fetch a single user.
+In this command, you created a `Clocks` controller in an api/v1 directory with an index, create, and show action. The index action will handle fetching all your clock entries, the create action will be responsible for creating new clocks and the show action will fetch a single clock entry.
 
 You also passed some flags to make the controller more lightweight, including:
 
@@ -86,12 +86,30 @@ You also passed some flags to make the controller more lightweight, including:
 3. A private method where you whitelisted your controller parameters to prevent wrong or malicious content from getting into your database.
 
 ```ruby
-app/controllers/v1/users_controller.rb
+app/controllers/v1/clocks_controller.rb
 
-class Api::V1::UsersController < ApplicationController
+class Api::V1::ClocksController < ApplicationController
+  before_action :set_current_user
+
+  def set_current_user
+    User.first = current_user    
+  end
+
+  def index
+    @clocks = Clock.all
+    if @clocks
+      render json: {
+        code: 200,
+        data: Clock.all.as_json
+      }
+    else
+      render json: @clocks.errors
+    end
+  end
+
   def create
-    @user = User.new(user_params)
-    if @user.save
+    @clock = current_user.clocks.build(clock_params)
+    if @clock.save
       render json: {
         code: 200
       }
@@ -103,78 +121,71 @@ class Api::V1::UsersController < ApplicationController
     end
   end
 
-  def index
-    @users = User.all
-    if @users
+  def show
+    @clock = Clock.find(params[:id])
+    if @clock
       render json: {
         code: 200,
-        data: User.all.as_json
+        data: @clock.as_json
       }
     else
-      render json: @users.errors.messages
+      render json: @clock.errors
     end
   end
 
-  def find_user
-    @users = User.all
-    @users = User.find(params[:id])
-    if @users
+  def list_clocks_by_user
+    @clocklist = Clock.where(user_id: params[:id])
+    if @clocklist
       render json: {
         code: 200,
-        data: @users.as_json
+        data: @clocklist.as_json
       }
     else
-      render json: @users.errors.messages
+      render json: @clocklist.errors
     end
   end
 
-  def destroy; end
+  def list_clock
+    @clock = Clock.find_by(user_id: params[:user_id], id: params[:id])
+    if @clock
+      render json: {
+        code: 200,
+        data: @clock.as_json
+      }
+    else
+      render json: @clock.errors
+    end
+  end
 
   private
 
-  def user_params
-    params.require(:user).permit(
-      :name,
-      :role,
+  def clock_params
+    params.require(:clock).permit(
+      :clockin
+      :clockout,
     )
   end
 end
 ```
 
-### Add routes
-
-```ruby
-/config/routes.rb
-
-Rails.application.routes.draw do
-  namespace :api do
-    namespace :v1 do
-      resources :users, only: [:create, :index]
-      get 'users/:id', to: 'users#find_user'
-    end
-  end
-end
-```
-
-### Test User model and controller
+### Test Clock model and controller
 
 Enter rails console;
 
 ```
 $ rails console
 Running via Spring preloader in process 11306
-/home/ggoh/.rvm/gems/ruby-2.6.5/gems/spring-2.1.1/lib/spring/application.rb:204: warning: Insecure world writable dir /home/ggoh/.rvm/gems/ruby-2.6.5/bin in PATH, mode 040777
 Loading development environment (Rails 6.0.3.2)
 2.6.5 :001 >
 ```
 
-Check DB for user content;
+Check DB for clock content;
 
 ```
-2.6.5 :002 > User.all
-  User Load (1.2ms)  SELECT "users".* FROM "users" LIMIT $1  [["LIMIT", 11]]
+2.6.5 :004 > Clock.all
+  Clock Load (1.1ms)  SELECT "clocks".* FROM "clocks" LIMIT $1  [["LIMIT", 11]]
  => #<ActiveRecord::Relation []>
-2.6.5 :003 >
+2.6.5 :005 >
 ```
 
 Create a user using console commands
