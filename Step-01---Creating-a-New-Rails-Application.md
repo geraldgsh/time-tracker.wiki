@@ -11,12 +11,12 @@ $ rails new time-tracker -d=postgresql -T --webpack=react --skip-coffee
 .
 .
 ```
-
+<br>
 This command creates a new Rails application in a directory named time-tracker, installs the required Ruby and JavaScript dependencies, and configures Webpack.
 
 The flags that are associated with this new generator command:
 
-* The **-d**flag specifies the preferred database engine; PostgreSQL.
+* The **-d** flag specifies the preferred database engine; PostgreSQL.
 
 * The **-T** flag instructs Rails to skip the generation of test files.
 
