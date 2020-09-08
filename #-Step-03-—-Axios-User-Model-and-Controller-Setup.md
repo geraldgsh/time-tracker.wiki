@@ -179,7 +179,6 @@ Enter rails console;
 ```
 $ rails console
 Running via Spring preloader in process 11306
-/home/ggoh/.rvm/gems/ruby-2.6.5/gems/spring-2.1.1/lib/spring/application.rb:204: warning: Insecure world writable dir /home/ggoh/.rvm/gems/ruby-2.6.5/bin in PATH, mode 040777
 Loading development environment (Rails 6.0.3.2)
 2.6.5 :001 >
 ```
