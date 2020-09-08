@@ -1,35 +1,19 @@
-### Axios Setup
+## Clock Model Setup
 
-A client HTTP API based on the XMLHttpRequest interface provided by browsers.
+Create a clock model and controller. The clock model will represent the database table that will hold timestamps on when user clock in and out while the controller will receive and handle requests to create clock entries.
 
-```
-$ npm install axios
-
-+ axios@0.19.2
-added 135 packages from 85 contributors, removed 452 packages, updated 1128 packages and audited 14644 packages in 162.531s
-
-53 packages are looking for funding
-  run `npm fund` for details
-
-found 0 vulnerabilities
-```
-
-## User Model Setup
-
-Create a user model and controller. The user model will represent the database table that will hold information about the user while the controller will receive and handle requests to create clock entries. When a user requests a user, the user controller receives this request and passes it to the user model, which retrieves the requested data from the database. The model then returns the user data as a response to the controller. Finally, this information is displayed in the browser.
-
-Start by creating a user model by using the generate model sub command provided by Rails and by specifying the name of the model along with its columns and data types.
+Start by creating a clock model by using the generate model sub command provided by Rails and by specifying the name of the model along with its columns and data types.
 
 ###  Build a User model and migrate it to the database.
 
-User data includes
+Clock data includes
 
 
 ```
-$ rails generate model User name role
+$ rails generate model Clock clockin:datetime clockout:datetime
       invoke  active_record
-      create    db/migrate/20200908130422_create_users.rb
-      create    app/models/user.rb
+      create    db/migrate/20200908140759_create_clocks.rb
+      create    app/models/clock.rb
 ```
 
 ### Edit user model file
@@ -38,18 +22,18 @@ $ rails generate model User name role
 app/models/user.rb
 
 class User < ApplicationRecord
-  has_many :clocks
-  validates :name, presence: true, length: { minimum: 3, maximum: 100 }
-  validates :role, presence: true, length: { minimum: 3, maximum: 100 }
+  belongs_to :user
+  validates :clockin, presence: true
+  validates :clockout, presence: true
 end
 ```
 
 ```
 $ rails db:migrate
-== 20200908130422 CreateUsers: migrating ======================================
--- create_table(:users)
-   -> 0.1984s
-== 20200908130422 CreateUsers: migrated (0.1990s) =============================
+== 20200908140759 CreateClocks: migrating =====================================
+-- create_table(:clocks)
+   -> 0.0584s
+== 20200908140759 CreateClocks: migrated (0.0590s) ============================
 ```
 
 ### Other useful Rails DB Commands
