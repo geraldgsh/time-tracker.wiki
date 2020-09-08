@@ -36,6 +36,32 @@ $ rails db:migrate
 == 20200908140759 CreateClocks: migrated (0.0590s) ============================
 ```
 
+### Add foreign key into DB schema
+
+```
+ActiveRecord::Schema.define(version: 2020_09_08_140759) do
+
+  enable_extension "plpgsql"
+
+  create_table "clocks", force: :cascade do |t|
+    t.datetime "clockin"
+    t.datetime "clockout"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_clocks_on_user_id" 
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "name"
+    t.string "role"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+  add_foreign_key "clocks", "users"
+end
+```
+
 ### Other useful Rails DB Commands
 
 ```
@@ -53,6 +79,7 @@ Dropped database 'time_tracker_test'
 Created database 'time_tracker_development'
 Created database 'time_tracker_test'
 ```
+
 
 ### Generate clocks controller
 
