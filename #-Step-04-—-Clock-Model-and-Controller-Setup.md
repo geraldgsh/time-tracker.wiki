@@ -44,8 +44,8 @@ ActiveRecord::Schema.define(version: 2020_09_08_140759) do
   enable_extension "plpgsql"
 
   create_table "clocks", force: :cascade do |t|
-    t.datetime "clockin"
-    t.datetime "clockout"
+    t.string "clockin"
+    t.string "clockout"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "user_id", null: false
@@ -194,6 +194,7 @@ class Api::V1::ClocksController < ApplicationController
   end
 end
 ```
+
 
 ### Test Clock model and controller
 
