@@ -16,10 +16,10 @@ $ rails generate model Clock clockin clockout
       create    app/models/clock.rb
 ```
 
-### Edit user model file
+### Edit clock model file
 
 ```ruby
-app/models/user.rb
+app/models/clock.rb
 
 class User < ApplicationRecord
   belongs_to :user
@@ -28,13 +28,7 @@ class User < ApplicationRecord
 end
 ```
 
-```
-$ rails db:migrate
-== 20200908140759 CreateClocks: migrating =====================================
--- create_table(:clocks)
-   -> 0.0584s
-== 20200908140759 CreateClocks: migrated (0.0590s) ============================
-```
+Stop DB services and follow steps to add foreign key as shown below
 
 ### Add foreign key into DB schema
 
@@ -61,6 +55,8 @@ ActiveRecord::Schema.define(version: 2020_09_08_140759) do
   add_foreign_key "clocks", "users"
 end
 ```
+Drop, create, reset and migrate database below
+
 
 ### Other useful Rails DB Commands
 
@@ -80,6 +76,13 @@ Created database 'time_tracker_development'
 Created database 'time_tracker_test'
 ```
 
+```
+$ rails db:migrate
+== 20200908140759 CreateClocks: migrating =====================================
+-- create_table(:clocks)
+   -> 0.0584s
+== 20200908140759 CreateClocks: migrated (0.0590s) ============================
+```
 
 ### Generate clocks controller
 
@@ -207,16 +210,16 @@ Loading development environment (Rails 6.0.3.2)
 2.6.5 :001 >
 ```
 
-Check DB for clock content;
+#### Check DB for user content;
 
 ```
-2.6.5 :004 > Clock.all
-  Clock Load (1.1ms)  SELECT "clocks".* FROM "clocks" LIMIT $1  [["LIMIT", 11]]
+2.6.5 :003 > User.all
+  User Load (1.2ms)  SELECT "users".* FROM "users" LIMIT $1  [["LIMIT", 11]]
  => #<ActiveRecord::Relation []>
 2.6.5 :005 >
 ```
 
-Create a user using console commands
+#### Create a user using console commands
 
 ```
 2.6.5 :003 > User.create(name:"Nathan Cole", role:"Mercenary")
@@ -237,7 +240,9 @@ Using console, check for first user entry
 
 ### Test user API
 
-Using [Postman](https://www.postman.com/) software, perform GET request for first entry in user table
+Using [Postman](https://www.postman.com/) software, perform GET request for first entry in user table with'
+
+`*GET http://localhost:3000/api/v1/users/1*`
 
 ```
 {
@@ -251,3 +256,69 @@ Using [Postman](https://www.postman.com/) software, perform GET request for firs
     }
 }
 ``` 
+
+#### Check DB for clock content;
+
+```
+2.6.5 :013 > Clock.all
+  Clock Load (1.1ms)  SELECT "clocks".* FROM "clocks" LIMIT $1  [["LIMIT", 11]]
+ => #<ActiveRecord::Relation []>
+2.6.5 :014 >
+```
+
+#### Create a clock entry using console commands
+
+```
+2.6.5 :014 > Clock.create(user_id: 1, clockin: '09:00AM', clockout: '12:00PM')
+   (2.5ms)  BEGIN
+  User Load (1.5ms)  SELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2  [["id", 1], ["LIMIT", 1]]
+  Clock Create (2.3ms)  INSERT INTO "clocks" ("clockin", "clockout", "created_at", "updated_at", "user_id") VALUES ($1, $2, $3, $4, $5) RETURNING "id"  [["clockin", "09:00AM"], ["clockout", "12:00PM"], ["created_at", "2020-09-09 08:24:25.468226"], ["updated_at", "2020-09-09 08:24:25.468226"], ["user_id", 1]]
+   (146.5ms)  COMMIT
+ => #<Clock id: 2, clockin: "09:00AM", clockout: "12:00PM", created_at: "2020-09-09 08:24:25", updated_at: "2020-09-09 08:24:25", user_id: 1>
+2.6.5 :015 >
+```
+
+Using console, check for first clock entry
+
+```
+2.6.5 :015 > Clock.all
+  Clock Load (2.3ms)  SELECT "clocks".* FROM "clocks" LIMIT $1  [["LIMIT", 11]]
+ => #<ActiveRecord::Relation [#<Clock id: 2, clockin: "09:00AM", clockout: "12:00PM", created_at: "2020-09-09 08:24:25", updated_at: "2020-09-09 08:24:25", user_id: 1>]>
+2.6.5 :016 >
+```
+
+### Test clock API
+
+Using [Postman](https://www.postman.com/) software, perform GET request for first entry in clock table
+
+`*GET http://localhost:3000/api/v1/clock/user/1*`
+
+```json
+{
+    "code": 200,
+    "data": {
+        "id": 2,
+        "clockin": "09:00AM",
+        "clockout": "12:00PM",
+        "created_at": "2020-09-09T08:24:25.468Z",
+        "updated_at": "2020-09-09T08:24:25.468Z",
+        "user_id": 1
+    }
+}
+```
+
+`*GET http://localhost:3000/api/v1/user/1/clock/2*`
+
+```json
+{
+    "code": 200,
+    "data": {
+        "id": 2,
+        "clockin": "09:00AM",
+        "clockout": "12:00PM",
+        "created_at": "2020-09-09T08:24:25.468Z",
+        "updated_at": "2020-09-09T08:24:25.468Z",
+        "user_id": 1
+    }
+}
+```
