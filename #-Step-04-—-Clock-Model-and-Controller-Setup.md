@@ -141,8 +141,9 @@ You also passed some flags to make the controller more lightweight, including:
 ### Add methods
 
 1. Create action, you use ActiveRecord’s create method to create a new clock entry.
-2. Add API methods
+2. Add API POST and GET methods
 3. A private method where you whitelisted your controller parameters to prevent wrong or malicious content from getting into your database.
+4. Since there'll be one user, all clock entries will be associated to that user.
 
 ```ruby
 app/controllers/v1/clocks_controller.rb
