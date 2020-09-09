@@ -351,3 +351,29 @@ Using [Postman](https://www.postman.com/) software, perform GET request for firs
     }
 }
 ```
+
+#### Post new clock entry
+
+Using [Postman](https://www.postman.com/) software, perform POST request for second entry in clock table
+
+*`POST http://localhost:3000/api/v1/clocks`*
+
+With the following JSON;
+
+```json
+{
+    "clockin": "02:00PM",
+    "clockout": "06:00PM"
+}
+```
+
+Every clock entry will be associated to first user.
+
+Using console, check for second clock entry
+
+```
+2.6.5 :005 > Clock.second
+  Clock Load (1.0ms)  SELECT "clocks".* FROM "clocks" ORDER BY "clocks"."id" ASC LIMIT $1 OFFSET $2  [["LIMIT", 1], ["OFFSET", 1]]
+ => #<Clock id: 2, clockin: "02:00PM", clockout: "06:00PM", created_at: "2020-09-09 10:17:00", updated_at: "2020-09-09 10:17:00", user_id: 1>
+2.6.5 :006 >
+```
