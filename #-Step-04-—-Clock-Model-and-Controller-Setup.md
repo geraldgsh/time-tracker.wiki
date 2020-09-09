@@ -6,8 +6,7 @@ Start by creating a clock model by using the generate model sub command provided
 
 ###  Build a User model and migrate it to the database.
 
-Clock data includes
-
+Clock data consist of clockin and clockout columns
 
 ```
 $ rails generate model Clock clockin clockout
@@ -29,6 +28,36 @@ end
 ```
 
 Stop DB services and follow steps to add foreign key as shown below
+
+### Generate new DB table to associate clocks to user via migration
+
+```
+$ rails g migration add_user_id_to_clocks user:references
+      invoke  active_record
+      create    db/migrate/20200909100122_add_user_id_to_clocks.rb
+```
+
+### Migrate associated DB tables
+
+```
+$ rails db:migrate
+== 20200909100122 AddUserIdToClocks: migrating ================================
+-- add_reference(:clocks, :user, {:null=>false, :foreign_key=>true})
+   -> 0.1852s
+== 20200909100122 AddUserIdToClocks: migrated (0.1858s) =======================
+```
+
+### Ensure newly migrated DB file is as below
+
+```
+db/migrate/timestamp_add_user_id_to_clocks.rb
+
+class AddUserIdToClocks < ActiveRecord::Migration[6.0]
+  def change
+    add_reference :clocks, :user, null: false, foreign_key: true
+  end
+end
+```
 
 ### Add foreign key into DB schema
 
