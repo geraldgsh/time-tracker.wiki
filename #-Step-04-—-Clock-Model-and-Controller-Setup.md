@@ -291,7 +291,7 @@ Using console, check for first clock entry
 
 Using [Postman](https://www.postman.com/) software, perform GET request for first entry in clock table
 
-`*GET http://localhost:3000/api/v1/clock/user/1*`
+*`GET http://localhost:3000/api/v1/clock/user/1`*
 
 ```json
 {
@@ -307,7 +307,7 @@ Using [Postman](https://www.postman.com/) software, perform GET request for firs
 }
 ```
 
-`*GET http://localhost:3000/api/v1/user/1/clock/2*`
+*`GET http://localhost:3000/api/v1/user/1/clock/2`*
 
 ```json
 {
