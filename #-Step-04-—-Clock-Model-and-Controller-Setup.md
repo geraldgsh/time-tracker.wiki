@@ -271,7 +271,7 @@ Using console, check for first user entry
 
 Using [Postman](https://www.postman.com/) software, perform GET request for first entry in user table with'
 
-`*GET http://localhost:3000/api/v1/users/1*`
+*`GET http://localhost:3000/api/v1/users/1`*
 
 ```
 {
