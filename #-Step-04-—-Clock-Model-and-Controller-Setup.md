@@ -140,7 +140,7 @@ You also passed some flags to make the controller more lightweight, including:
 
 ### Add methods
 
-1. Create action, you use ActiveRecord’s create method to create a new user.
+1. Create action, you use ActiveRecord’s create method to create a new clock entry.
 2. Add API methods
 3. A private method where you whitelisted your controller parameters to prevent wrong or malicious content from getting into your database.
 
