@@ -10,7 +10,7 @@ Clock data includes
 
 
 ```
-$ rails generate model Clock clockin:datetime clockout:datetime
+$ rails generate model Clock clockin clockout
       invoke  active_record
       create    db/migrate/20200908140759_create_clocks.rb
       create    app/models/clock.rb
