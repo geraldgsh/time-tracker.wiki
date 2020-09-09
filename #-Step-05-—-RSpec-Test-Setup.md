@@ -307,10 +307,10 @@ end
 
 ```
 $ bundle exec rspec spec/models/user_spec.rb
-.......
+.....
 
-Finished in 0.26756 seconds (files took 2.63 seconds to load)
-7 examples, 0 failures
+Finished in 1.38 seconds (files took 2.65 seconds to load)
+5 examples, 0 failures
 ```
 
 ##  Install RSpec Reading model
