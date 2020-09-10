@@ -14,3 +14,37 @@ added 178 packages from 110 contributors, removed 103 packages, updated 985 pack
 
 found 0 vulnerabilities
 ```
+
+### Stylelint
+
+1. Run
+
+   ```
+   npm install --save-dev stylelint@13.3.x stylelint-scss@3.17.x stylelint-config-standard@20.0.x stylelint-csstree-validator
+   ```
+
+   (not sure how to use npm? Read [this](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)).
+
+
+```
+$ npm install --save-dev stylelint@13.3.x stylelint-scss@3.17.x stylelint-config-standard@20.0.x stylelint-csstree-validator
+
++ stylelint-config-standard@20.0.0
++ stylelint-csstree-validator@1.8.0
++ stylelint-scss@3.17.2
++ stylelint@13.3.3
+added 136 packages from 91 contributors, removed 10 packages, updated 6 packages and audited 1987 packages in 67.901s
+
+113 packages are looking for funding
+```
+
+2. Copy [.stylelintrc.json](./.stylelintrc.json) to the root directory of your project.
+3. **Do not make any changes in config files - they represent style guidelines that you share with your team - which is a group of all Microverse students.**
+   - If you think that change is necessary - open a [Pull Request in this repository](../README.md#contributing) and let your code reviewer know about it.
+4. Run
+   ```
+   npx stylelint "**/*.{css,scss}"
+   ```
+   on the root of your directory of your project.
+5. Fix linter errors.
+6. **IMPORTANT NOTE**: feel free to research [auto-correct options for Stylelint](https://stylelint.io/user-guide/cli#autofixing-errors) if you get a flood of errors but keep in mind that correcting style errors manually will help you to make a habit of writing a clean code!
