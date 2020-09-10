@@ -1,3 +1,19 @@
+## Add NPM Packages
+
+```
+$ npm install react-live-clock moment
+
++ react-live-clock@4.0.5
++ moment@2.27.0
+added 1436 packages from 668 contributors and audited 1441 packages in 73.925s
+
+103 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+```
+
+
 Configure Rails to use React on the frontend of the application, instead of its template engine. Take advantage of React rendering to create a more visually appealing homepage.
 
 Rails, with the help of the Webpacker gem, bundles all JavaScript code into packs. These can be found in the packs directory at `app/javascript/packs`. Link these packs in Rails views using the `javascript_pack_tag` helper, and link stylesheets imported into the packs using the `stylesheet_pack_tag` helper. To create an entry point to React environment, add one of these packs to application layout.
