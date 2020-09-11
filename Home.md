@@ -3,3 +3,6 @@ Welcome to the time-tracker wiki!
 CORS;<br>
 [Base](https://dev.to/truetechcode/setting-up-cors-on-a-rails-app-2do0)<br>
 [Fix](https://stackoverflow.com/questions/63107489/how-to-allow-cors-in-ruby-on-rails-6-api-backend-deployed-on-heroku)<br>
+
+Hooks useState Update;<br>
+[SO](https://stackoverflow.com/questions/60025597/usestate-setter-not-updating-array-immediately)<br>
