@@ -8,9 +8,9 @@ heroku: Waiting for login...
 Logging in... done
 Logged in as ***@***.***
 
-$ heroku create energy-track
-Creating energy-track... done
-https://energy-track.herokuapp.com/ | https://git.heroku.com/energy-track.git
+$ heroku create time-tracky
+Creating time-tracky... done
+https://time-tracky.herokuapp.com/ | https://git.heroku.com/time-tracker.git
 
 $ git push heroku feature:master
 Enumerating objects: 248, done.
@@ -29,17 +29,17 @@ remote: Building source:
 
 ```
 $ git remote -v
-heroku  https://git.heroku.com/energy-track.git (fetch)
-heroku  https://git.heroku.com/energy-track.git (push)
-origin  https://github.com/geraldgsh/energy-tracker.git (fetch)
-origin  https://github.com/geraldgsh/energy-tracker.git (push)
+heroku  https://git.heroku.com/time-tracker.git (fetch)
+heroku  https://git.heroku.com/time-tracker.git (push)
+origin  https://github.com/geraldgsh/time-tracker.git (fetch)
+origin  https://github.com/geraldgsh/time-tracker.git (push)
 ```
 ```
 $ git remote -v
-heroku  https://git.heroku.com/energy-track.git (fetch)
-heroku  https://git.heroku.com/energy-track.git (push)
-origin  https://github.com/geraldgsh/energy-tracker.git (fetch)
-origin  https://github.com/geraldgsh/energy-tracker.git (push)
+heroku  https://git.heroku.com/time-tracker.git (fetch)
+heroku  https://git.heroku.com/time-tracker.git (push)
+origin  https://github.com/geraldgsh/time-tracker.git (fetch)
+origin  https://github.com/geraldgsh/time-tracker.git (push)
 
 $ heroku apps:destroy
  »   Warning: heroku update available from 7.35.0 to 7.39.2.
@@ -133,8 +133,8 @@ Puma starting in single mode...
 
 ```
 $ heroku run rake assets:precompile
-Running rake assets:precompile on energy-track... starting, run.5172 (Free)
-Running rake assets:precompile on energy-track... connecting, run.5172 (Free)
+Running rake assets:precompile on time-tracky... starting, run.5172 (Free)
+Running rake assets:precompile on time-tracky... connecting, run.5172 (Free)
 .
 .
 ```
