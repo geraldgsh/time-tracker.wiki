@@ -13,6 +13,14 @@ added 1436 packages from 668 contributors and audited 1441 packages in 73.925s
 found 0 vulnerabilities
 ```
 
+
+# Component Hierarchy
+
+![]()
+
+![]()
+
+
 Configure Rails to use React on the front end of the application, instead of its template engine. Take advantage of React rendering to create a more visually appealing homepage.
 
 Rails, with the help of the Webpacker gem, bundles all JavaScript code into packs. These can be found in the packs directory at `app/javascript/packs`. Link these packs in Rails views using the `javascript_pack_tag` helper, and link stylesheets imported into the packs using the `stylesheet_pack_tag` helper. To create an entry point to React environment, add one of these packs to application layout.
