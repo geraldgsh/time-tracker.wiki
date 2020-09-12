@@ -81,6 +81,68 @@ Enter it again:
 \q
 ```
 
+### (OPTION#3) DB setup on Mac OS X via Homebrew
+
+Once Homebrew is installed, you can install PostgreSQL by issuing the following commands in your terminal:
+
+```
+$ brew update
+$ brew doctor
+$ brew install postgres
+```
+
+Reference [here](https://chartio.com/resources/tutorials/how-to-start-postgresql-server-on-mac-os-x/)
+
+##### Create a user with PSQL
+
+Connect to your PostgreSQL server instance using the following command:
+
+```
+sudo -u postgres psql
+```
+
+Select the database you would like to connect:
+
+```
+\c databasename;
+```
+
+Create a new role for new user:
+
+```
+# create a new user inside the psql terminal
+# password must be enclosed with quotes
+CREATE ROLE newuser WITH LOGIN PASSWORD 'password';
+
+# make the newuser capable of creating, editing, and deleting databases
+ALTER ROLE newuser CREATEDB;
+# Quit psql terminal to be able to login using newuser
+\q
+
+# Go back to psql terminal, with `newuser` as user
+psql postgres -U newuser
+
+# Observe that from `postgres=#`, the psql terminal instead shows `postgres=>`
+```
+
+Source [here](https://chartio.com/learn/postgresql/create-a-user-with-psql/) and [here](https://medium.com/@viviennediegoencarnacion/getting-started-with-postgresql-on-mac-e6a5f48ee399)
+
+##### Start PostgreSQL
+
+To start using database services, run the code below on the terminal
+
+```
+brew services start postgresql
+```
+
+##### Stop PostgreSQL
+
+To stop using database services, run the code below on the terminal
+
+```
+brew services stop postgresql
+```
+
 ### Rails DB setup
 
 ```
