@@ -1,3 +1,7 @@
+# Entity Relationship Diagram
+
+![](https://github.com/geraldgsh/time-tracker/blob/development/app/assets/images/ERD.jpg)
+
 Setup application's DB linkage by editing database.yml as below
 
 ```
