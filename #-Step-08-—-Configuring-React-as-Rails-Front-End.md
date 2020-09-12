@@ -16,9 +16,9 @@ found 0 vulnerabilities
 
 # Component Hierarchy
 
-![]()
+![](https://github.com/geraldgsh/time-tracker/blob/development/app/assets/images/Component-level1.jpg)
 
-![]()
+![](https://github.com/geraldgsh/time-tracker/blob/development/app/assets/images/Component-level2.jpg)
 
 
 Configure Rails to use React on the front end of the application, instead of its template engine. Take advantage of React rendering to create a more visually appealing homepage.
