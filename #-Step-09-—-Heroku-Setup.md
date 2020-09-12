@@ -147,7 +147,7 @@ heroku: Updating CLI...
 heroku: Updating CLI from 7.35.0 to 7.39.5...
 ```
 
-### Other useful Heroku comman
+### Other useful Heroku commands
 
 ```
 heroku git:remote -a thawing-inlet-61413
